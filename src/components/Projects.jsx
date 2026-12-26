@@ -1,13 +1,16 @@
 import { LINKS } from '../content';
 import sama from '../assets/work/sama-desktop.webp';
 import option from '../assets/work/option-desktop.webp';
+import awj from '../assets/work/awj-desktop.webp';
 import samaPhone from '../assets/work/sama-phone.webp';
 import optionPhone from '../assets/work/option-phone.webp';
+import awjPhone from '../assets/work/awj-phone.webp';
 import { Arrow } from './Shared';
 
 const WORK = [
   { id: 'sama', url: LINKS.sama, shot: sama, phone: samaPhone, height: 2596 },
   { id: 'option', url: LINKS.option, shot: option, phone: optionPhone, height: 3580 },
+  { id: 'awj', url: LINKS.awj, shot: awj, phone: awjPhone, height: 3080, newYear: true },
 ];
 
 export default function Projects({ t }) {
@@ -18,14 +21,15 @@ export default function Projects({ t }) {
         <h2>{p.title}</h2>
         <p className="projects-note">{p.text}</p>
         <div className="project-list">
-          {WORK.map(({ id, url, shot, phone, height }) => {
+          {WORK.map(({ id, url, shot, phone, height, newYear }) => {
             const copy = p.items[id];
             return (
               <a key={id} className="project" href={url} target="_blank" rel="noreferrer">
                 <img className="project-shot" src={shot} width="1280" height={height} alt={`${p.shot} ${copy.name}`} loading="lazy" decoding="async" />
                 <span className="project-phone"><img src={phone} width="480" height="3200" alt="" loading="lazy" decoding="async" /></span>
+                {newYear && <span className="project-badge">{p.newYear}</span>}
                 <div className="project-text">
-                  <h3 dir="ltr">{copy.name}</h3>
+                  <h3 dir="auto">{copy.name}</h3>
                   <p>{copy.text}</p>
                   <span className="project-visit">{p.visit}<Arrow /></span>
                 </div>

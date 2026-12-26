@@ -7,6 +7,7 @@ export const LINKS = {
   facebook: 'https://www.facebook.com/share/19aBV2Wxa5/?mibextid=wwXIfr',
   sama: 'https://samadesign.onrender.com/',
   option: 'https://optionforduct.onrender.com/',
+  awj: 'https://awj.onrender.com/',
 };
 
 /* The option values are what the form has always sent by email. Keep them stable. */
@@ -64,9 +65,11 @@ export const CONTENT = {
       text: 'تعرّف على بعض المواقع التي طورناها لعملائنا.',
       visit: 'زيارة الموقع',
       shot: 'لقطة شاشة من موقع',
+      newYear: 'مبادرتنا للسنة الجديدة 2027',
       items: {
         sama: { name: 'Sama Design', text: 'موقع متخصص في المطابخ والأثاث الخشبي المصمم حسب الطلب والديكورات الداخلية.' },
         option: { name: 'Option for Duct', text: 'موقع يعرض خدمات تصميم وتركيب أنظمة التكييف المركزي والدكت.' },
+        awj: { name: 'نادي أوج', text: 'موقع لمبادرة مجتمعية للأطفال من 6 إلى 12 سنة في بيت عور التحتا. صممناه وطورناه مجاناً دعماً للمبادرة.' },
       },
     },
     why: {
@@ -142,9 +145,11 @@ export const CONTENT = {
       text: 'A look at some of the websites we have built for our clients.',
       visit: 'Visit website',
       shot: 'Screenshot of the website for',
+      newYear: 'Our New Year 2027 initiative',
       items: {
         sama: { name: 'Sama Design', text: 'A website for custom-made wooden kitchens, furniture, and interior design.' },
         option: { name: 'Option for Duct', text: 'A website showcasing central air conditioning and duct design and installation services.' },
+        awj: { name: 'Awj Kids Club', text: 'A website for a community initiative for children aged 6 to 12 in Beit Ur al-Tahta. We designed and built it for free to support the initiative.' },
       },
     },
     why: {
