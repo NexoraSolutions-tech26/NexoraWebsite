@@ -12,7 +12,9 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "lucide-react": "^1.47.0",
+    "@fontsource-variable/alexandria": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

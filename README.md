@@ -1,3 +1,13 @@
+# Nexora Tech Solutions website
+
+React 19, Vite and plain CSS, in Arabic (RTL) and English (LTR).
+
+- `src/content.js`: every text and link, in both languages.
+- `src/lib/liquid.js`: the liquid glass mark (WebGL). It lowers its own resolution on slow devices and falls back to a flat mark without WebGL.
+- `src/components/Hero.jsx`: the opening scene and the hero. The opening plays once per visitor (`nexora-intro-2027` in localStorage).
+- `src/index.css`: colours are the variables at the top.
+- `src/assets/work/`: screenshots of the client websites.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

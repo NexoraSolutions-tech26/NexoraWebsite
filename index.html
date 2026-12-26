@@ -1,10 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/src/assets/nexoratech.jpg" />
+    <link rel="icon" type="image/png" href="/nexora-emblem.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexora Tech Solutions</title>
+    <meta name="theme-color" content="#062127" />
+    <meta name="description" content="Nexora Tech Solutions شركة برمجيات في رام الله، فلسطين. نطوّر المواقع والتطبيقات، ونؤتمت الأعمال، ونقدّم اختبار الجودة البرمجية." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexora Tech Solutions" />
+    <meta property="og:title" content="Nexora Tech Solutions | شركة برمجيات في فلسطين" />
+    <meta property="og:description" content="تطوير مواقع وتطبيقات، أتمتة أعمال، واختبار جودة برمجية في رام الله، فلسطين." />
+    <meta property="og:locale" content="ar_PS" />
+    <meta property="og:url" content="https://nexorawebsite-1.onrender.com/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://nexorawebsite-1.onrender.com/" />
+    <title>Nexora Tech Solutions | شركة برمجيات في فلسطين</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Nexora Tech Solutions",
+        "alternateName": "Nexora",
+        "url": "https://nexorawebsite-1.onrender.com/",
+        "logo": "https://nexorawebsite-1.onrender.com/nexora-emblem.png",
+        "description": "شركة برمجيات في رام الله، فلسطين، متخصصة في تطوير المواقع والتطبيقات، أتمتة الأعمال، واختبار الجودة البرمجية.",
+        "email": "nexoratech.solutions@outlook.com",
+        "telephone": "+970569427636",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ramallah",
+          "addressCountry": "PS"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/nexora-solutions-8078b2441/",
+          "https://www.instagram.com/nexoratech.solutions/",
+          "https://www.facebook.com/share/19aBV2Wxa5/?mibextid=wwXIfr"
+        ]
+      }
+    </script>
+    <script>
+      /* The opening plays on every load, except for deep links and reduced motion. */
+      (function () {
+        var root = document.documentElement;
+        var nav = performance.getEntriesByType('navigation')[0];
+        var type = nav ? nav.type : 'navigate';
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var play = !calm && (type === 'reload' || (type === 'navigate' && !location.hash));
+        if (play) {
+          history.scrollRestoration = 'manual';
+          if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        }
+        root.dataset.intro = play ? 'play' : 'done';
+      })();
+    </script>
+    <style>
+      html { background: #e6f2f5; }
+      html[data-intro='play'] { background: #062127; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
