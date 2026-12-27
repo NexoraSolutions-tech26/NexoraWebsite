@@ -29,22 +29,22 @@ export const CONTENT = {
     menuClose: 'إغلاق',
     introSkip: 'تخطي المقدمة',
     hero: {
-      title: 'نصنع المستقبل',
-      sub: 'نحوّل الأفكار إلى تجارب رقمية وأنظمة تصنع فرقاً حقيقياً في الأعمال.',
+      title: 'نطوّر مواقع ويب تنمّي أعمالك',
+      sub: 'شركة برمجيات في رام الله، فلسطين. نطوّر مواقع وتطبيقات ويب مخصّصة، ونؤتمت الأعمال ونختبر البرمجيات لتساعد مشروعك على النمو.',
       primary: 'ابدأ مشروعك',
       secondary: 'استكشف أعمالنا',
     },
     about: {
       title: 'رؤية هندسية تسعى إلى الكمال البرمجي',
-      statement: 'في Nexora Tech Solutions، نقدم أنظمة رقمية قابلة للتطوير تدعم النمو، التشغيل الآلي، وجودة التنفيذ.',
-      note: 'نطوّر الحلول البرمجية بعناية فائقة وتكلفة منافسة.',
+      statement: 'أسّست المهندسة إسراء مزارعة Nexora Tech Solutions لتطوير مواقع وتطبيقات ويب وأنظمة رقمية قابلة للتوسع تدعم نمو الأعمال.',
+      note: 'من رام الله، فلسطين: نطوّر حلولاً برمجية بعناية وجودة تنفيذ.',
     },
     services: {
       title: 'حلول مرنة ومخصصة حسب احتياجك',
       ask: 'اطلب هذه الخدمة',
       items: [
         {
-          name: 'تطوير متكامل',
+          name: 'تطوير ويب متكامل',
           text: 'تطوير مواقع وتطبيقات ويب متكاملة من الصفر باستخدام React وTailwind والتقنيات السحابية الحديثة.',
           points: ['واجهات سريعة ومستجيبة', 'قواعد بيانات ومنطق خلفي قوي', 'ربط بوابات الدفع الإلكتروني'],
         },
@@ -109,22 +109,22 @@ export const CONTENT = {
     menuClose: 'Close',
     introSkip: 'Skip intro',
     hero: {
-      title: 'We build the future',
-      sub: 'We turn ideas into digital experiences and systems that make a real difference in business.',
+      title: 'Web development for growing businesses',
+      sub: 'Nexora Tech Solutions is a software company in Ramallah, Palestine. We build custom websites and web apps, automate workflows, and test software quality.',
       primary: 'Start a project',
       secondary: 'Explore our work',
     },
     about: {
       title: 'We build software with strategy and precision',
-      statement: 'At Nexora Tech Solutions, we design scalable digital systems for business growth, automation, and quality assurance.',
-      note: 'We build software with precision and competitive value.',
+      statement: 'Founded by engineer Israa Mazareh, Nexora Tech Solutions builds scalable websites, web apps, and digital systems that support business growth.',
+      note: 'Based in Ramallah, Palestine, we build software with care and a focus on quality.',
     },
     services: {
       title: 'Flexible solutions designed for your goals',
       ask: 'Request this service',
       items: [
         {
-          name: 'Full-stack development',
+          name: 'Web development',
           text: 'Build complete websites and web applications from scratch with React, Tailwind, and modern cloud technologies.',
           points: ['Fast, responsive interfaces', 'Reliable databases and backend logic', 'Payment gateway integrations'],
         },
