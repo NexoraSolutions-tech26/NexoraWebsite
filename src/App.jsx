@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CONTENT, SERVICE_VALUES } from './content';
 import { reducedMotion } from './lib/motion';
+import { initAnalytics } from './lib/analytics';
 import About from './components/About';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
@@ -25,6 +26,7 @@ export default function App() {
   const t = CONTENT[language];
 
   useEffect(() => {
+    initAnalytics();
     const html = document.documentElement;
     html.lang = language;
     html.dir = language === 'ar' ? 'rtl' : 'ltr';
