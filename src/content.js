@@ -36,7 +36,7 @@ export const CONTENT = {
     },
     about: {
       title: 'رؤية هندسية تسعى إلى الكمال البرمجي',
-      statement: 'أسّست المهندسة إسراء مزارعة Nexora Tech Solutions لتطوير مواقع وتطبيقات ويب وأنظمة رقمية قابلة للتوسع تدعم نمو الأعمال.',
+      statement: 'تطوّر Nexora Tech Solutions مواقع وتطبيقات ويب وأنظمة رقمية قابلة للتوسع، تساعد الأعمال على النمو وتطوير خدماتها.',
       note: 'من رام الله، فلسطين: نطوّر حلولاً برمجية بعناية وجودة تنفيذ.',
     },
     services: {
@@ -116,7 +116,7 @@ export const CONTENT = {
     },
     about: {
       title: 'We build software with strategy and precision',
-      statement: 'Founded by engineer Israa Mazareh, Nexora Tech Solutions builds scalable websites, web apps, and digital systems that support business growth.',
+      statement: 'Nexora Tech Solutions builds scalable websites, web apps, and digital systems that support business growth and better services.',
       note: 'Based in Ramallah, Palestine, we build software with care and a focus on quality.',
     },
     services: {
