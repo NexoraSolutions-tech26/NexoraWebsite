@@ -2,7 +2,7 @@ export const LINKS = {
   whatsapp: 'https://wa.me/970569427636',
   phone: '+970 569 427 636',
   email: 'nexoratech.solutions@outlook.com',
-  linkedin: 'https://www.linkedin.com/in/nexora-solutions-8078b2441/',
+  linkedin: 'https://www.linkedin.com/company/nexora-tech-solutions-palestine/',
   instagram: 'https://www.instagram.com/nexoratech.solutions/',
   facebook: 'https://www.facebook.com/share/19aBV2Wxa5/?mibextid=wwXIfr',
   sama: 'https://samadesign.onrender.com/',
