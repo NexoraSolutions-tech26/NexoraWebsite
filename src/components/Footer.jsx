@@ -40,7 +40,16 @@ export default function Footer({ t, onGo }) {
         </nav>
         <div className="footer-col footer-contact">
           <h2>{t.contact.title}</h2>
-          <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" aria-label={`${t.contact.phone} ${LINKS.phone}`}><Icon name="phone" /><span dir="ltr">{LINKS.phone}</span></a>
+          <div className="contact-person">
+            <strong>{t.contact.esraaName}</strong>
+            <span>{t.contact.esraaRole}</span>
+            <a href={LINKS.esraaWhatsApp} target="_blank" rel="noreferrer" aria-label={`${t.contact.phone} ${t.contact.esraaName} ${LINKS.esraaPhone}`}><Icon name="phone" /><span dir="ltr">{LINKS.esraaPhone}</span></a>
+          </div>
+          <div className="contact-person">
+            <strong>{t.contact.aishaName}</strong>
+            <span>{t.contact.aishaRole}</span>
+            <a href={LINKS.aishaWhatsApp} target="_blank" rel="noreferrer" aria-label={`${t.contact.phone} ${t.contact.aishaName} ${LINKS.aishaPhone}`}><Icon name="phone" /><span dir="ltr">{LINKS.aishaPhone}</span></a>
+          </div>
           <a href={`mailto:${LINKS.email}`}><Icon name="email" /><span dir="ltr">{LINKS.email}</span></a>
           <p><Icon name="place" />{f.place}</p>
         </div>

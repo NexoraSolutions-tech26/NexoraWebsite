@@ -1,6 +1,10 @@
 export const LINKS = {
   whatsapp: 'https://wa.me/970569427636',
   phone: '+970 569 427 636',
+  esraaWhatsApp: 'https://wa.me/970569427636',
+  esraaPhone: '+970 569 427 636',
+  aishaWhatsApp: 'https://wa.me/972569427636',
+  aishaPhone: '+972 569 427 636',
   email: 'nexoratech.solutions@outlook.com',
   linkedin: 'https://www.linkedin.com/company/nexora-tech-solutions-palestine/',
   instagram: 'https://www.instagram.com/nexoratech.solutions/',
@@ -95,8 +99,12 @@ export const CONTENT = {
     contact: {
       title: 'قنوات التواصل المباشرة',
       phone: 'الهاتف / واتساب',
+      esraaName: 'م. إسراء مزارعة',
+      esraaRole: 'الشريكة المؤسسة · المشاريع والاستفسارات التقنية',
+      aishaName: 'عائشة مزارعة',
+      aishaRole: 'مسؤولة التسويق · التعاون والاستفسارات التسويقية',
     },
-    footer: { links: 'روابط سريعة', rights: 'جميع الحقوق محفوظة.', place: 'رام الله، فلسطين', top: 'العودة إلى الأعلى' },
+    footer: { links: 'روابط سريعة', rights: 'جميع الحقوق محفوظة.', place: 'رام الله، وسط المدينة، فلسطين', top: 'العودة إلى الأعلى' },
   },
 
   en: {
@@ -175,7 +183,11 @@ export const CONTENT = {
     contact: {
       title: 'Direct contact channels',
       phone: 'Phone / WhatsApp',
+      esraaName: 'Eng. Israa Mazaraa',
+      esraaRole: 'Co-founder · Projects and technical inquiries',
+      aishaName: 'Aisha Mazaraa',
+      aishaRole: 'Marketing lead · Partnerships and marketing inquiries',
     },
-    footer: { links: 'Quick links', rights: 'All rights reserved.', place: 'Ramallah, Palestine', top: 'Back to top' },
+    footer: { links: 'Quick links', rights: 'All rights reserved.', place: 'Central Ramallah, Palestine', top: 'Back to top' },
   },
 };

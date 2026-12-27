@@ -238,6 +238,10 @@ section { position: relative; }
 .footer-col a, .footer-row a { transition: color 0.3s; }
 .footer :is(.footer-col, .footer-row) a:hover { color: var(--aqua); }
 .footer-contact svg { flex: none; width: 18px; color: var(--aqua); }
+.contact-person { display: grid; justify-items: start; gap: 2px; padding-block: 4px 8px; }
+.contact-person > strong { font-weight: 600; }
+.contact-person > span { color: var(--ink-soft); font-size: 0.88rem; }
+.contact-person > a { display: inline-flex; align-items: center; gap: 10px; min-height: 34px; }
 .socials { display: flex; gap: 10px; }
 .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #ffffff14; transition: background 0.3s, color 0.3s; }
 .socials a:hover { background: var(--aqua); color: var(--midnight); }
