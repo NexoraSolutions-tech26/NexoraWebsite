@@ -202,7 +202,10 @@ export default function Hero({ t, language, intro, onOpen, onIntroEnd, onGo }) {
     <section id="home" className="hero" ref={root} data-open={open || undefined} data-intro={intro || undefined}>
       <div className="hero-copy">
         <h1 className="hero-title">
-          <span className="hero-line"><span data-ink="hero">{t.hero.title}</span></span>
+          {language === 'ar' ? <>
+            <span className="hero-line"><span data-ink="hero">نطوّر مواقع ويب</span></span>
+            <span className="hero-line"><span data-ink="hero">تنمّي أعمالك</span></span>
+          </> : <span className="hero-line"><span data-ink="hero">{t.hero.title}</span></span>}
         </h1>
         <div className="hero-foot">
           <p className="hero-sub">{t.hero.sub}</p>
