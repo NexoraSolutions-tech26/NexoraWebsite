@@ -1,4 +1,4 @@
-import { SERVICE_VALUES, TECHNOLOGIES } from '../content';
+import { SERVICE_VALUES } from '../content';
 import { useReveal } from '../lib/motion';
 import { Arrow } from './Shared';
 
@@ -27,20 +27,6 @@ export default function Services({ t, onRequest }) {
               <a href="#quote" aria-label={`${s.ask}: ${item.name}`} onClick={(e) => { e.preventDefault(); onRequest(SERVICE_VALUES[i]); }}>{s.ask}<Arrow /></a>
             </article>
           ))}
-        </div>
-        <div className="technology-band">
-          <div className="technology-heading">
-            <h3>{s.techTitle}</h3>
-            <p>{s.techNote}</p>
-          </div>
-          <div className="technology-groups">
-            {TECHNOLOGIES.map(({ key, names }) => (
-              <div className="technology-group" key={key}>
-                <h4>{s.techLabels[key]}</h4>
-                <ul dir="ltr">{names.map((name) => <li key={name}>{name}</li>)}</ul>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

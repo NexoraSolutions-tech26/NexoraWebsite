@@ -22,11 +22,6 @@ export const SERVICE_VALUES = [
   'Consultation',
 ];
 
-export const TECHNOLOGIES = [
-  { key: 'frontend', names: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
-  { key: 'backend', names: ['PHP', 'Laravel', 'Java', 'Spring Boot', 'Grails', '.NET', 'Node.js', 'Express'] },
-];
-
 export const CONTENT = {
   ar: {
     title: 'Nexora Tech Solutions | شركة برمجيات وتطوير مواقع في فلسطين',
@@ -51,9 +46,6 @@ export const CONTENT = {
     services: {
       title: 'حلول مرنة ومخصصة حسب احتياجك',
       ask: 'اطلب هذه الخدمة',
-      techTitle: 'تقنيات نعمل بها',
-      techNote: 'نختار التقنية الأنسب لأهداف مشروعك ومتطلبات تطويره.',
-      techLabels: { frontend: 'الواجهات الأمامية', backend: 'الأنظمة الخلفية' },
       items: [
         {
           name: 'تطوير ويب متكامل',
@@ -138,9 +130,6 @@ export const CONTENT = {
     services: {
       title: 'Flexible solutions designed for your goals',
       ask: 'Request this service',
-      techTitle: 'Technologies we work with',
-      techNote: 'We choose the right technologies for your goals and development requirements.',
-      techLabels: { frontend: 'Frontend', backend: 'Backend' },
       items: [
         {
           name: 'Web development',
