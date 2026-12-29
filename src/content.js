@@ -22,6 +22,11 @@ export const SERVICE_VALUES = [
   'Consultation',
 ];
 
+export const TECHNOLOGIES = [
+  { key: 'frontend', names: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
+  { key: 'backend', names: ['PHP', 'Laravel', 'Java', 'Spring Boot', 'Grails', '.NET', 'Node.js', 'Express'] },
+];
+
 export const CONTENT = {
   ar: {
     title: 'Nexora Tech Solutions | شركة برمجيات وتطوير مواقع في فلسطين',
@@ -46,11 +51,14 @@ export const CONTENT = {
     services: {
       title: 'حلول مرنة ومخصصة حسب احتياجك',
       ask: 'اطلب هذه الخدمة',
+      techTitle: 'تقنيات نعمل بها',
+      techNote: 'نختار التقنية الأنسب لأهداف مشروعك ومتطلبات تطويره.',
+      techLabels: { frontend: 'الواجهات الأمامية', backend: 'الأنظمة الخلفية' },
       items: [
         {
           name: 'تطوير ويب متكامل',
-          text: 'تطوير مواقع وتطبيقات ويب متكاملة من الصفر باستخدام React وTailwind والتقنيات السحابية الحديثة.',
-          points: ['واجهات سريعة ومستجيبة', 'قواعد بيانات ومنطق خلفي قوي', 'ربط بوابات الدفع الإلكتروني'],
+          text: 'نطوّر مواقع وتطبيقات ويب مخصّصة تجمع بين التصميم العصري والأداء العالي وقابلية التوسع لتلبية احتياجات أعمالك.',
+          points: ['واجهات تفاعلية ومتجاوبة مع جميع الأجهزة', 'تطوير الأنظمة الخلفية وقواعد البيانات', 'ربط بوابات الدفع والأنظمة الخارجية عند الحاجة'],
         },
         {
           name: 'أتمتة الأعمال',
@@ -130,11 +138,14 @@ export const CONTENT = {
     services: {
       title: 'Flexible solutions designed for your goals',
       ask: 'Request this service',
+      techTitle: 'Technologies we work with',
+      techNote: 'We choose the right technologies for your goals and development requirements.',
+      techLabels: { frontend: 'Frontend', backend: 'Backend' },
       items: [
         {
           name: 'Web development',
-          text: 'Build complete websites and web applications from scratch with React, Tailwind, and modern cloud technologies.',
-          points: ['Fast, responsive interfaces', 'Reliable databases and backend logic', 'Payment gateway integrations'],
+          text: 'We build custom websites and web applications that combine modern design, strong performance and scalability to support your business needs.',
+          points: ['Interactive, responsive interfaces across devices', 'Backend systems and database development', 'Payment gateways and external integrations when needed'],
         },
         {
           name: 'Business automation',
