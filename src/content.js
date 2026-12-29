@@ -10,7 +10,7 @@ export const LINKS = {
   instagram: 'https://www.instagram.com/nexoratech.solutions/',
   facebook: 'https://www.facebook.com/share/19aBV2Wxa5/?mibextid=wwXIfr',
   sama: 'https://samadesign.onrender.com/',
-  option: 'https://optionforduct.onrender.com/',
+  option: 'https://optionforduct.com/',
   awj: 'https://awj.onrender.com/',
 };
 

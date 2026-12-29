@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexorawebsite-1.onrender.com/sitemap.xml
+Sitemap: https://nexora-techsolutions-palestine.com/sitemap.xml
