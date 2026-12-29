@@ -1,6 +1,7 @@
 import { SERVICE_VALUES } from '../content';
 import { useReveal } from '../lib/motion';
 import { Arrow } from './Shared';
+import { PAGE_DEFINITIONS, pagePath } from '../seoPages';
 
 const ICONS = [
   'm8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16',
@@ -8,7 +9,7 @@ const ICONS = [
   'M12 3 4 6v5.5c0 4.7 3.3 8.2 8 9.5 4.7-1.3 8-4.8 8-9.5V6l-8-3ZM8.5 12l2.5 2.5 4.5-5',
 ];
 
-export default function Services({ t, onRequest }) {
+export default function Services({ t, language, onRequest }) {
   const s = t.services;
   const title = useReveal();
   const list = useReveal();
@@ -24,6 +25,7 @@ export default function Services({ t, onRequest }) {
               <h3>{item.name}</h3>
               <p>{item.text}</p>
               <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
+              <a className="service-more" href={pagePath(PAGE_DEFINITIONS.find((page) => page.service === i), language)}>{language === 'ar' ? 'تفاصيل الخدمة' : 'Service details'}</a>
               <a href="#quote" aria-label={`${s.ask}: ${item.name}`} onClick={(e) => { e.preventDefault(); onRequest(SERVICE_VALUES[i]); }}>{s.ask}<Arrow /></a>
             </article>
           ))}

@@ -162,6 +162,7 @@ section { position: relative; }
 .about-statement { grid-column: 5 / -1; font-weight: 400; font-size: clamp(1.25rem, 1.8vw, 1.65rem); line-height: 1.8; text-wrap: pretty; }
 :lang(en) .about-statement { line-height: 1.55; }
 .about-note { grid-column: 5 / -1; color: var(--ink-soft); }
+.about-more { grid-column: 5 / -1; justify-self: start; color: var(--aqua); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- services ---------- */
 .services { padding-block: clamp(52px, 4.4vw, 68px); }
@@ -175,6 +176,7 @@ section { position: relative; }
 .service > a { display: inline-flex; align-items: center; gap: 0.6em; margin-top: auto; padding: 0.6em 1.3em; border-radius: 99px; background: var(--aqua); font-weight: 500; transition: background 0.3s, color 0.3s; }
 .service > a:hover { background: var(--midnight); color: #fff; }
 .service > a:hover .arrow { transform: translateX(0.3em); }
+.service > a.service-more { margin: 0 0 14px; padding: 0; background: transparent; color: #0f5f6b; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- projects ---------- */
 .projects { padding-block: clamp(52px, 4.4vw, 68px); }
