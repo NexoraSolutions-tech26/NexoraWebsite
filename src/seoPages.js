@@ -5,7 +5,7 @@ export const PAGE_DEFINITIONS = [
     path: 'about',
     ar: { title: 'عن Nexora Tech Solutions', description: 'تعرّف على Nexora Tech Solutions، شركة البرمجيات في رام الله، فلسطين، ومؤسستها وخدماتها.', sections: [
       ['الشركة', 'تطوّر Nexora Tech Solutions مواقع وتطبيقات ويب مخصّصة وأنظمة رقمية للأعمال من رام الله، فلسطين. تشمل خدماتها تطوير الويب وأتمتة الأعمال واختبار جودة البرمجيات.'],
-      ['المؤسسة', 'تأسست Nexora Tech Solutions على يد المهندسة إسراء مزارعة (Israa Mazaraa). تعمل إسراء في تطوير البرمجيات المتكامل واختبار الجودة.'],
+      ['المؤسسة', 'تأسست Nexora Tech Solutions على يد المهندسة إسراء مزارعة. تعمل إسراء في تطوير البرمجيات المتكامل واختبار الجودة.'],
       ['أعمالنا', 'تشمل أعمالنا موقع Sama Design للأثاث والديكورات الداخلية، وموقع Option for Duct لخدمات التكييف والدكت، وموقع نادي أوج للمبادرة المجتمعية للأطفال.'],
     ] },
     en: { title: 'About Nexora Tech Solutions', description: 'Meet Nexora Tech Solutions, a software company in Ramallah, Palestine, and learn about its founder and services.', sections: [

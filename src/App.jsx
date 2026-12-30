@@ -83,7 +83,7 @@ export default function App() {
           }}
           onGo={go}
         />
-        <About key={`about-${language}`} t={t} language={language} />
+        <About key={`about-${language}`} t={t} language={language} onGo={go} />
         <Services t={t} language={language} onRequest={(value) => { setService(value); go('quote'); }} />
         <Projects t={t} />
         <Why t={t} />
