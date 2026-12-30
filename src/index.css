@@ -196,6 +196,16 @@ section { position: relative; }
   .project:hover img { object-position: bottom; }
   .project:hover .arrow { transform: translateX(0.3em); }
 }
+.project:focus-visible img { object-position: bottom; }
+@keyframes phone-preview-scroll {
+  0%, 12%, 100% { object-position: center top; }
+  50%, 62% { object-position: center bottom; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .project.preview-visible .project-phone img {
+    animation: phone-preview-scroll 14s ease-in-out infinite;
+  }
+}
 
 /* ---------- why ---------- */
 .why { padding-block: clamp(52px, 4.4vw, 68px) clamp(80px, 8vw, 120px); }

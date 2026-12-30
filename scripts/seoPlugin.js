@@ -39,14 +39,42 @@ footer{padding:26px 0 40px}footer h2{margin-bottom:12px}nav{display:grid;grid-te
 .related-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:white;border:1px solid #c6dbdd;border-radius:14px;text-decoration:none;font-weight:600;color:#0b4e58}
 .related-link:hover,.lang:hover{background:#d1e9eb}.close:hover,.cta:hover{background:#0f5f6b}
 @media(max-width:480px){header{padding:12px 0}.brand{font-size:.88rem}.brand img{width:34px;height:34px}.actions{gap:6px}.lang{padding:0 10px}main{border-radius:18px}}
+.page-shell{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+.page-shell header,.page-shell main,.page-shell footer{width:min(1100px,calc(100% - 36px))}
+.page-shell header{padding:8px 0 14px}.page-shell main{margin:0 auto;flex:none}
+.page-shell .lead{padding:clamp(20px,3vw,36px)}
+.page-shell .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 clamp(20px,3vw,36px);gap:20px}
+.page-shell section{border:0;padding:20px 0 12px}.page-shell section h2{font-size:1.15rem}
+.page-shell .cta{margin:8px clamp(20px,3vw,36px) 20px}
+.page-shell footer{padding:14px 0 4px}.page-shell footer h2{font-size:1rem;margin-bottom:6px}
+.page-shell nav{grid-template-columns:repeat(3,minmax(0,1fr))}.page-shell .related-link{padding:9px 12px;font-size:.92rem}
+.section-tabs{display:none}
+@media(max-width:700px){
+ .page-shell .sections{display:block;padding:0 20px}
+ .page-shell .section-tabs{display:flex;gap:6px;padding-top:14px;flex-wrap:wrap}
+ .section-tabs button{font:inherit;font-size:.85rem;border:1px solid #b9d2d5;border-radius:20px;padding:4px 11px;background:#fff;color:#0f5f6b;cursor:pointer}
+ .section-tabs button[aria-selected="true"]{background:#092127;color:#fff;border-color:#092127}
+ .page-shell section{padding:12px 0}.page-shell nav{grid-template-columns:1fr}
+ .page-shell .related-link{padding:6px 12px}.page-shell footer{padding-top:10px}
+ .page-shell .lead{padding:20px}.page-shell .lead p,.page-shell section p{font-size:.95rem;line-height:1.65}
+ .page-shell .cta{padding:7px 18px;margin-bottom:14px}
+}
 </style>
-</head><body><header><a class="brand" href="${basePath('/')}"><img src="${basePath('/nexora-emblem.png')}" alt="">Nexora Tech Solutions</a>
+</head><body><div class="page-shell"><header><a class="brand" href="${basePath('/')}"><img src="${basePath('/nexora-emblem.png')}" alt="">Nexora Tech Solutions</a>
 <div class="actions"><a class="lang" href="${basePath(pagePath(page, other))}" lang="${other}">${ar ? 'English' : 'العربية'}</a>
 <a class="close" href="${basePath('/')}" aria-label="${ar ? 'إغلاق والعودة للرئيسية' : 'Close and return home'}" title="${ar ? 'العودة للرئيسية' : 'Back to home'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a></div></header>
 <main><div class="lead"><span class="eyebrow">${ar ? 'NEXORA / معرفة أكثر' : 'NEXORA / Insights'}</span><h1>${escape(t.title)}</h1><p>${escape(t.description)}</p></div>
-<div class="sections">${t.sections.map(([heading, body]) => `<section><h2>${escape(heading)}</h2><p>${escape(body)}</p></section>`).join('')}</div>
+<div class="sections"><div class="section-tabs" aria-label="${ar ? 'أقسام الصفحة' : 'Page sections'}"></div>${t.sections.map(([heading, body], i) => `<section id="section-${i}"><h2>${escape(heading)}</h2><p>${escape(body)}</p></section>`).join('')}</div>
 <a class="cta" href="${basePath('/#quote')}">${ar ? 'اطلب عرض سعر' : 'Request a quote'}</a></main>
-<footer><h2>${ar ? 'استكشف المزيد' : 'Explore more'}</h2><nav aria-label="${ar ? 'صفحات Nexora' : 'Nexora pages'}">${links}</nav></footer></body></html>`;
+<footer><h2>${ar ? 'استكشف المزيد' : 'Explore more'}</h2><nav aria-label="${ar ? 'صفحات Nexora' : 'Nexora pages'}">${links}</nav></footer></div>
+<script>
+const tabs=document.querySelector('.section-tabs'), panels=[...document.querySelectorAll('.sections section')], mobile=matchMedia('(max-width:700px)');
+const buttons=panels.map((panel,i)=>{const b=document.createElement('button');b.type='button';b.textContent=panel.querySelector('h2').textContent;b.id='tab-'+i;b.setAttribute('aria-controls',panel.id);tabs.append(b);b.addEventListener('click',()=>select(i));return b});
+let active=0;
+function select(i){active=i;panels.forEach((p,n)=>{p.hidden=mobile.matches&&n!==i;if(mobile.matches){p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',buttons[n].id)}else{p.removeAttribute('role');p.removeAttribute('aria-labelledby')}});buttons.forEach((b,n)=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1});tabs.setAttribute('role','tablist')}
+buttons.forEach((b,i)=>b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;select(n);buttons[n].focus()}));
+select(active);mobile.addEventListener('change',()=>select(active));
+</script></body></html>`;
 }
 
 function homeFallback() {

@@ -6,6 +6,7 @@ import samaPhone from '../assets/work/sama-phone.webp';
 import optionPhone from '../assets/work/option-phone.webp';
 import awjPhone from '../assets/work/awj-phone.webp';
 import { Arrow } from './Shared';
+import { useEffect, useRef } from 'react';
 
 const WORK = [
   { id: 'sama', url: LINKS.sama, shot: sama, phone: samaPhone, height: 2596 },
@@ -15,12 +16,21 @@ const WORK = [
 
 export default function Projects({ t }) {
   const p = t.projects;
+  const list = useRef(null);
+  useEffect(() => {
+    if (!list.current || !('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('preview-visible', entry.isIntersecting));
+    }, { threshold: 0.45 });
+    list.current.querySelectorAll('.project').forEach((project) => observer.observe(project));
+    return () => observer.disconnect();
+  }, []);
   return (
     <section id="projects" className="projects dark">
       <div className="wrap">
         <h2>{p.title}</h2>
         <p className="projects-note">{p.text}</p>
-        <div className="project-list">
+        <div className="project-list" ref={list}>
           {WORK.map(({ id, url, shot, phone, height, newYear }) => {
             const copy = p.items[id];
             return (
