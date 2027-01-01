@@ -7,6 +7,7 @@ import optionPhone from '../assets/work/option-phone.webp';
 import awjPhone from '../assets/work/awj-phone.webp';
 import { Arrow } from './Shared';
 import { useEffect, useRef } from 'react';
+import { PROJECT_PAGES, pagePath } from '../seoPages';
 
 const WORK = [
   { id: 'sama', url: LINKS.sama, shot: sama, phone: samaPhone, height: 2596 },
@@ -14,7 +15,7 @@ const WORK = [
   { id: 'awj', url: LINKS.awj, shot: awj, phone: awjPhone, height: 3080, newYear: true },
 ];
 
-export default function Projects({ t }) {
+export default function Projects({ t, language }) {
   const p = t.projects;
   const list = useRef(null);
   useEffect(() => {
@@ -47,6 +48,9 @@ export default function Projects({ t }) {
             );
           })}
         </div>
+        <nav className="project-details" aria-label={language === 'ar' ? 'تفاصيل المشاريع' : 'Project details'}>
+          {PROJECT_PAGES.map((page) => <a key={page.path} href={pagePath(page, language)}>{page[language].title} <span aria-hidden="true">↗</span></a>)}
+        </nav>
       </div>
     </section>
   );

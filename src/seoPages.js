@@ -55,5 +55,42 @@ export const PAGE_DEFINITIONS = [
   },
 ];
 
+// Project descriptions are based on the work shown in the portfolio.
+export const PROJECT_PAGES = [
+  {
+    path: 'work/sama-design', project: 'sama', image: 'sama-desktop.webp',
+    ar: { title: 'Sama Design | موقع الأثاث والديكورات', description: 'نموذج من أعمال Nexora Tech Solutions لتطوير موقع Sama Design للمطابخ والأثاث والديكورات الداخلية.', sections: [
+      ['المشروع', 'موقع يعرض المطابخ والأثاث الخشبي المصمم حسب الطلب وخدمات الديكور الداخلي.'],
+      ['تجربة التصفح', 'يركز الموقع على تقديم أعمال الأثاث والديكورات بصرياً لتسهيل استكشافها على مختلف الأجهزة.'],
+    ] },
+    en: { title: 'Sama Design | Furniture and interiors website', description: 'A Nexora Tech Solutions web project for Sama Design, featuring custom kitchens, furniture and interior design.', sections: [
+      ['The project', 'A website showcasing custom wooden kitchens, furniture and interior design services.'],
+      ['Browsing experience', 'The site presents furniture and interiors visually for easy exploration across devices.'],
+    ] },
+  },
+  {
+    path: 'work/option-for-duct', project: 'option', image: 'option-desktop.webp',
+    ar: { title: 'Option for Duct | موقع خدمات التكييف والدكت', description: 'طوّرت Nexora Tech Solutions موقع Option for Duct لعرض خدمات تصميم وتركيب أنظمة التكييف المركزي ومجاري الهواء.', sections: [
+      ['المشروع', 'موقع تعريفي بخدمات تصميم وتركيب أنظمة التكييف المركزي والدكت.'],
+      ['تجربة التصفح', 'ينظم الموقع معلومات الخدمات والأعمال وطرق التواصل لتسهيل وصول العملاء إلى التفاصيل.'],
+    ] },
+    en: { title: 'Option for Duct | HVAC and duct services website', description: 'Nexora Tech Solutions developed the Option for Duct website to showcase central air conditioning and duct design and installation.', sections: [
+      ['The project', 'A business website presenting central air conditioning and duct design and installation services.'],
+      ['Browsing experience', 'The site organizes services, projects and contact options so visitors can find the information they need.'],
+    ] },
+  },
+  {
+    path: 'work/awj-kids-club', project: 'awj', image: 'awj-desktop.webp',
+    ar: { title: 'نادي أوج | موقع مبادرة مجتمعية للأطفال', description: 'صممت وطورت Nexora Tech Solutions موقع نادي أوج دعماً لمبادرة مجتمعية للأطفال في بيت عور التحتا.', sections: [
+      ['المشروع', 'موقع لمبادرة مجتمعية للأطفال من 6 إلى 12 سنة في بيت عور التحتا، صممناه وطورناه مجاناً دعماً للمبادرة.'],
+      ['تجربة التصفح', 'واجهة مرئية ملونة تقدم معلومات المبادرة وأنشطتها للعائلات.'],
+    ] },
+    en: { title: 'Awj Kids Club | Community website', description: 'Nexora Tech Solutions designed and developed the Awj Kids Club website for a community initiative in Beit Ur al-Tahta.', sections: [
+      ['The project', 'A website for a community initiative for children aged 6 to 12 in Beit Ur al-Tahta, built for free to support the initiative.'],
+      ['Browsing experience', 'A colorful visual interface introduces the initiative and its activities to families.'],
+    ] },
+  },
+];
+
 export const pagePath = (page, language) => `/${language === 'en' ? 'en/' : ''}${page.path}/`;
 export const HOME_CONTENT = CONTENT;

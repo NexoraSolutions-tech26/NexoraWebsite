@@ -1,4 +1,6 @@
-import { PAGE_DEFINITIONS, pagePath, HOME_CONTENT } from '../src/seoPages.js';
+import { readFileSync } from 'node:fs';
+import { PAGE_DEFINITIONS, PROJECT_PAGES, pagePath, HOME_CONTENT } from '../src/seoPages.js';
+import { LINKS } from '../src/content.js';
 
 const ORIGIN = 'https://nexora-techsolutions-palestine.com';
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -10,7 +12,9 @@ function renderPage(page, lang) {
   const t = page[lang];
   const ar = lang === 'ar';
   const other = ar ? 'en' : 'ar';
-  const links = PAGE_DEFINITIONS.filter((p) => p !== page).map((p) => `<a class="related-link" href="${basePath(pagePath(p, lang))}"><span>${escape(p[lang].title)}</span><span aria-hidden="true">${ar ? '←' : '→'}</span></a>`).join('');
+  const links = [...PAGE_DEFINITIONS, ...PROJECT_PAGES].filter((p) => p !== page).map((p) => `<a class="related-link" href="${basePath(pagePath(p, lang))}"><span>${escape(p[lang].title)}</span><span aria-hidden="true">${ar ? '←' : '→'}</span></a>`).join('');
+  const project = PROJECT_PAGES.includes(page);
+  const preview = project ? `<img class="project-preview" src="${basePath(`/project-previews/${page.image}`)}" alt="${escape(t.title)}" width="1280" loading="lazy"><a class="cta" href="${escape(LINKS[page.project])}" target="_blank" rel="noopener">${ar ? 'زيارة موقع المشروع' : 'Visit project website'}</a>` : '';
   const structuredData = page.path === 'about' ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'AboutPage', url: canonical(page, lang),
     mainEntity: { '@type': 'Organization', '@id': `${ORIGIN}/#organization`, name: 'Nexora Tech Solutions', url: `${ORIGIN}/`,
@@ -38,6 +42,7 @@ h2{font-size:1.3rem;margin:0;color:#092127}.cta{display:inline-flex;align-items:
 footer{padding:26px 0 40px}footer h2{margin-bottom:12px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
 .related-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:white;border:1px solid #c6dbdd;border-radius:14px;text-decoration:none;font-weight:600;color:#0b4e58}
 .related-link:hover,.lang:hover{background:#d1e9eb}.close:hover,.cta:hover{background:#0f5f6b}
+.project-preview{display:block;width:calc(100% - 48px);height:auto;max-height:420px;object-fit:cover;object-position:top;margin:24px auto;border:1px solid #d0dfe0;border-radius:14px}
 @media(max-width:480px){header{padding:12px 0}.brand{font-size:.88rem}.brand img{width:34px;height:34px}.actions{gap:6px}.lang{padding:0 10px}main{border-radius:18px}}
 .page-shell{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
 .page-shell header,.page-shell main,.page-shell footer{width:min(1100px,calc(100% - 36px))}
@@ -63,7 +68,7 @@ footer{padding:26px 0 40px}footer h2{margin-bottom:12px}nav{display:grid;grid-te
 </head><body><div class="page-shell"><header><a class="brand" href="${basePath('/')}"><img src="${basePath('/nexora-emblem.png')}" alt="">Nexora Tech Solutions</a>
 <div class="actions"><a class="lang" href="${basePath(pagePath(page, other))}" lang="${other}">${ar ? 'English' : 'العربية'}</a>
 <a class="close" href="${basePath('/')}" aria-label="${ar ? 'إغلاق والعودة للرئيسية' : 'Close and return home'}" title="${ar ? 'العودة للرئيسية' : 'Back to home'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a></div></header>
-<main><div class="lead"><span class="eyebrow">${ar ? 'NEXORA / معرفة أكثر' : 'NEXORA / Insights'}</span><h1>${escape(t.title)}</h1><p>${escape(t.description)}</p></div>
+<main><div class="lead"><span class="eyebrow">${ar ? 'NEXORA / معرفة أكثر' : 'NEXORA / Insights'}</span><h1>${escape(t.title)}</h1><p>${escape(t.description)}</p></div>${preview}
 <div class="sections"><div class="section-tabs" aria-label="${ar ? 'أقسام الصفحة' : 'Page sections'}"></div>${t.sections.map(([heading, body], i) => `<section id="section-${i}"><h2>${escape(heading)}</h2><p>${escape(body)}</p></section>`).join('')}</div>
 <a class="cta" href="${basePath('/#quote')}">${ar ? 'اطلب عرض سعر' : 'Request a quote'}</a></main>
 <footer><h2>${ar ? 'استكشف المزيد' : 'Explore more'}</h2><nav aria-label="${ar ? 'صفحات Nexora' : 'Nexora pages'}">${links}</nav></footer></div>
@@ -79,7 +84,7 @@ select(active);mobile.addEventListener('change',()=>select(active));
 
 function homeFallback() {
   const t = HOME_CONTENT.ar;
-  return `<div id="root"><main><h1>${escape(t.hero.title)}</h1><p>${escape(t.hero.sub)}</p><h2>عن Nexora Tech Solutions</h2><p>${escape(t.about.statement)}</p><p>${escape(t.about.note)}</p><nav>${PAGE_DEFINITIONS.map((p) => `<a href="${basePath(pagePath(p, 'ar'))}">${escape(p.ar.title)}</a>`).join(' · ')}</nav></main></div>`;
+  return `<div id="root"><main><h1>${escape(t.hero.title)}</h1><p>${escape(t.hero.sub)}</p><h2>عن Nexora Tech Solutions</h2><p>${escape(t.about.statement)}</p><p>${escape(t.about.note)}</p><nav>${[...PAGE_DEFINITIONS, ...PROJECT_PAGES].map((p) => `<a href="${basePath(pagePath(p, 'ar'))}">${escape(p.ar.title)}</a>`).join(' · ')}</nav></main></div>`;
 }
 
 export function seoPlugin() {
@@ -87,14 +92,23 @@ export function seoPlugin() {
     name: 'nexora-search-pages',
     transformIndexHtml: { order: 'post', handler(html) { return html.replace('<div id="root"></div>', homeFallback()); } },
     generateBundle() {
-      for (const page of PAGE_DEFINITIONS) for (const lang of languages) {
+      for (const page of PROJECT_PAGES) {
+        this.emitFile({ type: 'asset', fileName: `project-previews/${page.image}`, source: readFileSync(new URL(`../src/assets/work/${page.image}`, import.meta.url)) });
+      }
+      for (const page of [...PAGE_DEFINITIONS, ...PROJECT_PAGES]) for (const lang of languages) {
         this.emitFile({ type: 'asset', fileName: `${lang === 'en' ? 'en/' : ''}${page.path}/index.html`, source: renderPage(page, lang) });
       }
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = (req.url || '').split('?')[0];
-        for (const page of PAGE_DEFINITIONS) for (const lang of languages) {
+        const preview = PROJECT_PAGES.find((p) => pathname === `/project-previews/${p.image}`);
+        if (preview) {
+          res.setHeader('Content-Type', 'image/webp');
+          res.end(readFileSync(new URL(`../src/assets/work/${preview.image}`, import.meta.url)));
+          return;
+        }
+        for (const page of [...PAGE_DEFINITIONS, ...PROJECT_PAGES]) for (const lang of languages) {
           if (pathname === pagePath(page, lang)) {
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
             res.end(renderPage(page, lang));

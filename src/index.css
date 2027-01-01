@@ -363,3 +363,6 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.project-details{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+.project-details a{color:#9ee0e5;text-underline-offset:5px;font-size:.95rem}
+.project-details a:hover{color:#fff}
